@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For You, My Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0d0d1a;
+      color: #f0e6ff;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .stars {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 0.8; }
+    }
+
+    .shooting-star {
+      position: fixed;
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, white);
+      animation: shoot 3s linear infinite;
+      opacity: 0;
+      z-index: 0;
+    }
+
+    @keyframes shoot {
+      0% { opacity: 0; transform: translate(0, 0) rotate(-30deg); }
+      5% { opacity: 1; }
+      30% { opacity: 0; transform: translate(400px, 200px) rotate(-30deg); }
+      100% { opacity: 0; }
+    }
+
+    .page {
+      display: none;
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      padding: 3rem 2rem;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      animation: fadein 1.2s ease;
+    }
+
+    .page.active { display: flex; }
+
+    @keyframes fadein {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 400;
+      color: #f7d6ff;
+      line-height: 1.3;
+      margin-bottom: 1.2rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: #e8b4ff;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #b89ec4;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: #d4bfe8;
+      max-width: 520px;
+      margin: 0 auto 1.5rem;
+      font-weight: 300;
+    }
+
+    p strong {
+      color: #f0d9ff;
+      font-weight: 500;
+    }
+
+    .heart-big {
+      font-size: 4rem;
+      animation: pulse 1.8s ease-in-out infinite;
+      display: block;
+      margin: 1.5rem auto;
+      line-height: 1;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.1); }
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.85rem 2.4rem;
+      border: 1px solid #9b6cc4;
+      border-radius: 2rem;
+      color: #e8c8ff;
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      cursor: pointer;
+      background: rgba(120, 60, 160, 0.18);
+      transition: all 0.3s ease;
+      letter-spacing: 0.04em;
+    }
+
+    .btn:hover {
+      background: rgba(155, 90, 200, 0.35);
+      border-color: #c98fff;
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .promise-box {
+      background: rgba(120, 60, 180, 0.12);
+      border: 1px solid rgba(180, 100, 240, 0.25);
+      border-radius: 16px;
+      padding: 2rem 2.2rem;
+      max-width: 500px;
+      margin: 1.5rem auto;
+      text-align: left;
+    }
+
+    .promise-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: #e4c8ff;
+      margin-bottom: 1.1rem;
+      font-weight: 400;
+    }
+
+    .promise-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 0.9rem;
+    }
+
+    .promise-item .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #b56eff;
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .promise-item span {
+      font-size: 0.97rem;
+      color: #c8addf;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .distance-note {
+      font-size: 0.85rem;
+      color: #8a6fa0;
+      margin-top: 0.5rem;
+      font-style: italic;
+    }
+
+    .nav-dots {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 2.5rem;
+    }
+
+    .nav-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: rgba(180, 100, 240, 0.3);
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .nav-dot.active { background: #b56eff; }
+
+    .final-heart-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars" id="stars"></div>
+  <div class="shooting-star" style="top:15%;left:10%;animation-delay:0s;"></div>
+  <div class="shooting-star" style="top:40%;left:5%;animation-delay:4s;"></div>
+  <div class="shooting-star" style="top:70%;left:20%;animation-delay:8s;"></div>
+
+  <!-- Page 1 -->
+  <div class="page active" id="page-1">
+    <div class="subtitle">A message across the distance</div>
+    <span class="heart-big">💜</span>
+    <h1>I'm so <em>deeply sorry</em>,<br>my love.</h1>
+    <p>
+      I know this isn't the first time I've hurt you with the same mistake. That makes it worse — and it makes your pain more valid. You deserved better then, and you deserve better now.
+    </p>
+    <p>
+      I made this for you because you're too far away for me to hold your hand and say this in person — and some things deserve more than a text message.
+    </p>
+    <button class="btn" onclick="goTo(2)">Keep reading →</button>
+    <div class="nav-dots">
+      <div class="nav-dot active" onclick="goTo(1)"></div>
+      <div class="nav-dot" onclick="goTo(2)"></div>
+      <div class="nav-dot" onclick="goTo(3)"></div>
+      <div class="nav-dot" onclick="goTo(4)"></div>
+    </div>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="page" id="page-2">
+    <div class="subtitle">What I want you to know</div>
+    <h1>You were <em>right</em><br>to be hurt.</h1>
+    <p>
+      I won't make excuses. The hardest part of this isn't saying sorry — it's knowing I gave you reason to doubt me again. You trusted me with your heart across all this distance, and I let you down.
+    </p>
+    <p>
+      Your feelings — every single one of them — make complete sense. If you're angry, I understand. If you're sad, I understand. If you need time, <strong>I will wait</strong>.
+    </p>
+    <p>You are not overreacting. You never were.</p>
+    <button class="btn" onclick="goTo(3)">There's more →</button>
+    <div class="nav-dots">
+      <div class="nav-dot" onclick="goTo(1)"></div>
+      <div class="nav-dot active" onclick="goTo(2)"></div>
+      <div class="nav-dot" onclick="goTo(3)"></div>
+      <div class="nav-dot" onclick="goTo(4)"></div>
+    </div>
+  </div>
+
+  <!-- Page 3 -->
+  <div class="page" id="page-3">
+    <div class="subtitle">My promises to you</div>
+    <h1>This time,<br><em>things will change.</em></h1>
+    <div class="promise-box">
+      <h3>What I promise you, sincerely —</h3>
+      <div class="promise-item"><div class="dot"></div><span>I will not repeat this same mistake. I understand now that "I'm sorry" without change is just noise.</span></div>
+      <div class="promise-item"><div class="dot"></div><span>I will communicate better — even when it's uncomfortable, even when I'm scared of your reaction.</span></div>
+      <div class="promise-item"><div class="dot"></div><span>I will remind you every day, across every mile between us, that you are loved and you are enough.</span></div>
+      <div class="promise-item"><div class="dot"></div><span>I will be the person who deserves the love you've been giving me so freely.</span></div>
+    </div>
+    <p class="distance-note">The distance between us has never made your feelings feel distant to me.</p>
+    <button class="btn" onclick="goTo(4)">One last thing →</button>
+    <div class="nav-dots">
+      <div class="nav-dot" onclick="goTo(1)"></div>
+      <div class="nav-dot" onclick="goTo(2)"></div>
+      <div class="nav-dot active" onclick="goTo(3)"></div>
+      <div class="nav-dot" onclick="goTo(4)"></div>
+    </div>
+  </div>
+
+  <!-- Page 4 -->
+  <div class="page" id="page-4">
+    <div class="subtitle">From my heart to yours</div>
+    <h1>I choose <em>you</em>.<br>Every single day.</h1>
+    <p>
+      Long distance is already hard. I made it harder, and that's on me. But I want you to know — <strong>you are worth every hard conversation, every late night call, every mile.</strong>
+    </p>
+    <p>
+      I am asking for your forgiveness, not because I deserve it, but because I love you — and I'm willing to spend as long as it takes proving that this time is different.
+    </p>
+    <p>
+      When we finally close this distance, I want it to be worth it. I want to be worth it. <strong>You already are.</strong>
+    </p>
+    <div class="final-heart-row">💜 💜 💜</div>
+    <p style="font-size:0.88rem;color:#7a6090;font-style:italic;">— Always yours, no matter the miles</p>
+    <div class="nav-dots" style="margin-top:1.5rem;">
+      <div class="nav-dot" onclick="goTo(1)"></div>
+      <div class="nav-dot" onclick="goTo(2)"></div>
+      <div class="nav-dot" onclick="goTo(3)"></div>
+      <div class="nav-dot active" onclick="goTo(4)"></div>
+    </div>
+  </div>
+
+  <script>
+    // Generate stars
+    const starsEl = document.getElementById('stars');
+    for (let i = 0; i < 90; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 100 + '%';
+      s.style.animationDuration = (2 + Math.random() * 4) + 's';
+      s.style.animationDelay = (Math.random() * 5) + 's';
+      s.style.width = s.style.height = (Math.random() > 0.7 ? '3px' : '2px');
+      starsEl.appendChild(s);
+    }
+
+    function goTo(n) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + n).classList.add('active');
+      document.querySelectorAll('#page-' + n + ' .nav-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === n - 1);
+      });
+      window.scrollTo(0, 0);
+    }
+  </script>
+</body>
+</html>
